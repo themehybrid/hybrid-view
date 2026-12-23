@@ -290,38 +290,38 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract {
     /**
      * Determine if a piece of data is bound.
      *
-     * @param string $key
+     * @param string $offset
      */
-    public function offsetExists( $key ): bool {
-        return array_key_exists( $key, $this->data );
+    public function offsetExists( $offset ): bool {
+        return array_key_exists( $offset, $this->data );
     }
 
     /**
      * Get a piece of bound data to the view.
      *
-     * @param string $key
+     * @param string $offset
      */
-    public function offsetGet( $key ): mixed {
-        return $this->data[ $key ];
+    public function offsetGet( $offset ): mixed {
+        return $this->data[ $offset ];
     }
 
     /**
      * Set a piece of data on the view.
      *
-     * @param string $key
+     * @param string $offset
      * @param mixed  $value
      */
-    public function offsetSet( $key, $value ): void {
-        $this->with( $key, $value );
+    public function offsetSet( $offset, $value ): void {
+        $this->with( $offset, $value );
     }
 
     /**
      * Unset a piece of data from the view.
      *
-     * @param string $key
+     * @param string $offset
      */
-    public function offsetUnset( $key ): void {
-        unset( $this->data[ $key ] );
+    public function offsetUnset( $offset ): void {
+        unset( $this->data[ $offset ] );
     }
 
     /**

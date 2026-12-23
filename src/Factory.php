@@ -381,7 +381,7 @@ class Factory implements FactoryContract {
      * @return bool
      */
     public function doneRendering() {
-        return 0 == $this->renderCount;
+        return $this->renderCount === 0;
     }
 
     /**
