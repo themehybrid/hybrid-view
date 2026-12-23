@@ -3,7 +3,7 @@
 namespace Hybrid\View;
 
 use Hybrid\Contracts\Arrayable;
-use Hybrid\Contracts\View\View as ViewContract;
+use Hybrid\View\Contracts\View as ViewContract;
 
 class MockView implements ViewContract {
     public function __construct( $view, $path, $data = [] ) {

@@ -15,8 +15,8 @@
 
 namespace Hybrid\View;
 
-use Hybrid\Contracts\View\Factory as ViewFactory;
-use Hybrid\Contracts\View\View as ViewContract;
+use Hybrid\View\Contracts\Factory as ViewFactory;
+use Hybrid\View\Contracts\View as ViewContract;
 use function Hybrid\app;
 
 if ( ! function_exists( __NAMESPACE__ . '\\view' ) ) {
@@ -27,7 +27,7 @@ if ( ! function_exists( __NAMESPACE__ . '\\view' ) ) {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return ($view is null ? \Hybrid\Contracts\View\Factory : \Hybrid\Contracts\View\View)
+     * @return ($view is null ? \Hybrid\View\Contracts\Factory : \Hybrid\View\Contracts\View)
      */
     function view( $view = null, $data = [], $mergeData = [] ): ViewFactory|ViewContract {
         $factory = app( ViewFactory::class );
@@ -48,7 +48,7 @@ if ( ! function_exists( __NAMESPACE__ . '\\display' ) ) {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return \Hybrid\Contracts\View\View|\Hybrid\Contracts\View\Factory
+     * @return \Hybrid\View\Contracts\View|\Hybrid\View\Contracts\Factory
      */
     function display( $view = null, $data = [], $mergeData = [] ) {
         view( $view, $data, $mergeData )->display();
@@ -64,7 +64,7 @@ if ( ! function_exists( __NAMESPACE__ . '\\render' ) ) {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return \Hybrid\Contracts\View\View|\Hybrid\Contracts\View\Factory
+     * @return \Hybrid\View\Contracts\View|\Hybrid\View\Contracts\Factory
      */
     function render( $view = null, $data = [], $mergeData = [] ) {
         return view( $view, $data, $mergeData )->render();
