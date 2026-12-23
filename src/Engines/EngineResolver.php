@@ -41,7 +41,7 @@ class EngineResolver {
      *
      * @param string $engine
      *
-     * @return \Hybrid\Contracts\View\Engine
+     * @return \Hybrid\View\Contracts\Engine
      *
      * @throws \InvalidArgumentException
      */

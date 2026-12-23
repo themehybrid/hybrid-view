@@ -17,7 +17,7 @@ class ViewServiceProvider extends ServiceProvider {
     public function register() {
         // Register the view aliases in the container.
         $key     = 'view';
-        $aliases = [ Factory::class, \Hybrid\Contracts\View\Factory::class ];
+        $aliases = [ Factory::class, \Hybrid\View\Contracts\Factory::class ];
         foreach ( $aliases as $alias ) {
             $this->app->alias( $key, $alias );
         }

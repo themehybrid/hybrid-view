@@ -5,9 +5,9 @@ namespace Hybrid\View;
 use Hybrid\Contracts\Arrayable;
 use Hybrid\Contracts\Container\Container;
 use Hybrid\Contracts\Events\Dispatcher;
-use Hybrid\Contracts\View\Factory as FactoryContract;
 use Hybrid\Tools\Arr;
 use Hybrid\Tools\Traits\Macroable;
+use Hybrid\View\Contracts\Factory as FactoryContract;
 use Hybrid\View\Engines\EngineResolver;
 use InvalidArgumentException;
 use function Hybrid\Tools\tap;
@@ -120,7 +120,7 @@ class Factory implements FactoryContract {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return \Hybrid\Contracts\View\View
+     * @return \Hybrid\View\Contracts\View
      */
     public function file( $path, $data = [], $mergeData = [] ) {
         $data = array_merge( $mergeData, $this->parseData( $data ) );
@@ -137,7 +137,7 @@ class Factory implements FactoryContract {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return \Hybrid\Contracts\View\View
+     * @return \Hybrid\View\Contracts\View
      */
     public function make( $view, $data = [], $mergeData = [] ) {
         $path     = $this->finder->find(
@@ -161,7 +161,7 @@ class Factory implements FactoryContract {
      * @param \Hybrid\Contracts\Arrayable|array $data
      * @param array                             $mergeData
      *
-     * @return \Hybrid\Contracts\View\View
+     * @return \Hybrid\View\Contracts\View
      *
      * @throws \InvalidArgumentException
      */
@@ -278,7 +278,7 @@ class Factory implements FactoryContract {
      * @param string                            $path
      * @param \Hybrid\Contracts\Arrayable|array $data
      *
-     * @return \Hybrid\Contracts\View\View
+     * @return \Hybrid\View\Contracts\View
      */
     protected function viewInstance( $view, $path, $data ) {
         return new View( $this, $this->getEngineFromPath( $path ), $view, $path, $data );
@@ -306,7 +306,7 @@ class Factory implements FactoryContract {
      *
      * @param string $path
      *
-     * @return \Hybrid\Contracts\View\Engine
+     * @return \Hybrid\View\Contracts\Engine
      *
      * @throws \InvalidArgumentException
      */

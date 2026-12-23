@@ -2,8 +2,8 @@
 
 namespace Hybrid\View\Engines;
 
-use Hybrid\Contracts\View\Engine;
 use Hybrid\Filesystem\Filesystem;
+use Hybrid\View\Contracts\Engine;
 
 class FileEngine implements Engine {
     /**

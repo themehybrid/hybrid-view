@@ -3,8 +3,8 @@
 namespace Hybrid\View\Concerns;
 
 use Closure;
-use Hybrid\Contracts\View\View as ViewContract;
 use Hybrid\Tools\Str;
+use Hybrid\View\Contracts\View as ViewContract;
 
 trait ManagesEvents {
     /**
@@ -170,7 +170,7 @@ trait ManagesEvents {
     /**
      * Call the composer for a given view.
      *
-     * @param \Hybrid\Contracts\View\View $view
+     * @param \Hybrid\View\Contracts\View $view
      *
      * @return void
      */
@@ -183,7 +183,7 @@ trait ManagesEvents {
     /**
      * Call the creator for a given view.
      *
-     * @param \Hybrid\Contracts\View\View $view
+     * @param \Hybrid\View\Contracts\View $view
      *
      * @return void
      */

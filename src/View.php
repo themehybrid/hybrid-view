@@ -8,12 +8,12 @@ use Hybrid\Contracts\Arrayable;
 use Hybrid\Contracts\Htmlable;
 use Hybrid\Contracts\MessageProvider;
 use Hybrid\Contracts\Renderable;
-use Hybrid\Contracts\View\Engine;
-use Hybrid\Contracts\View\View as ViewContract;
 use Hybrid\Tools\MessageBag;
 use Hybrid\Tools\Str;
 use Hybrid\Tools\Traits\Macroable;
 use Hybrid\Tools\ViewErrorBag;
+use Hybrid\View\Contracts\Engine;
+use Hybrid\View\Contracts\View as ViewContract;
 use Stringable;
 use Throwable;
 
@@ -33,7 +33,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract {
     /**
      * The engine implementation.
      *
-     * @var \Hybrid\Contracts\View\Engine
+     * @var \Hybrid\View\Contracts\Engine
      */
     protected $engine;
 
@@ -62,7 +62,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract {
      * Create a new view instance.
      *
      * @param \Hybrid\View\Factory          $factory
-     * @param \Hybrid\Contracts\View\Engine $engine
+     * @param \Hybrid\View\Contracts\Engine $engine
      * @param string                        $view
      * @param string                        $path
      * @param mixed                         $data
@@ -281,7 +281,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract {
     /**
      * Get the view's rendering engine.
      *
-     * @return \Hybrid\Contracts\View\Engine
+     * @return \Hybrid\View\Contracts\Engine
      */
     public function getEngine() {
         return $this->engine;
